@@ -77,7 +77,9 @@ for message in st.session_state['message_history']:
     with st.chat_message(message['role']):
         st.text(message['content'])
 
-CONFIG = {'configurable':{'thread_id': st.session_state['thread_id']}}
+CONFIG = {'configurable':{'thread_id': st.session_state['thread_id']},
+         'metadata':{'thread_id': st.session_state['thread_id']}
+         }
 
 user_input = st.chat_input("Type here..")
 
@@ -100,4 +102,5 @@ if user_input:
     st.session_state['message_history'].append({'role':'assistant', 'content':ai_message})
         
         
+
         
